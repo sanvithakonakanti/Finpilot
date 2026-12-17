@@ -78,3 +78,8 @@ The root `render.yaml` defines a free web service that builds and serves both th
 Render's free web services can spin down when idle and don't include persistent disks. Upgrade to a paid service and attach persistent storage before using real financial data.
 
 After the service is live, configure optional Google OAuth secrets in the Render environment settings. Set `FRONTEND_URL` and `OAUTH_REDIRECT_BASE` to the service's public URL, and register `<service-url>/api/auth/google/callback` as the Google OAuth redirect URI. Add Plaid credentials there too if bank linking is needed.
+
+
+## Live demo
+
+[Open FinPilot](https://finpilot-44ze.onrender.com)

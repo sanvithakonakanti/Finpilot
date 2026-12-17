@@ -73,6 +73,8 @@ npm run build
 
 ## Deploy on Render
 
-The root `render.yaml` defines a single paid web service that builds and serves both the frontend and API, with a 1 GB persistent disk for the SQLite database. In the Render Dashboard, create a new Blueprint from this GitHub repository, review the plan and disk charges, then apply it to deploy.
+The root `render.yaml` defines a free web service that builds and serves both the frontend and API. It stores SQLite data in ephemeral storage, so accounts and transactions can be lost when the service restarts or redeploys. In the Render Dashboard, create a new Blueprint from this GitHub repository and apply it to deploy.
+
+Render's free web services can spin down when idle and don't include persistent disks. Upgrade to a paid service and attach persistent storage before using real financial data.
 
 After the service is live, configure optional Google OAuth secrets in the Render environment settings. Set `FRONTEND_URL` and `OAUTH_REDIRECT_BASE` to the service's public URL, and register `<service-url>/api/auth/google/callback` as the Google OAuth redirect URI. Add Plaid credentials there too if bank linking is needed.

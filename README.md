@@ -70,3 +70,9 @@ Run frontend checks from `FinPilot/frontend`:
 npm run lint
 npm run build
 ```
+
+## Deploy on Render
+
+The root `render.yaml` defines a single paid web service that builds and serves both the frontend and API, with a 1 GB persistent disk for the SQLite database. In the Render Dashboard, create a new Blueprint from this GitHub repository, review the plan and disk charges, then apply it to deploy.
+
+After the service is live, configure optional Google OAuth secrets in the Render environment settings. Set `FRONTEND_URL` and `OAUTH_REDIRECT_BASE` to the service's public URL, and register `<service-url>/api/auth/google/callback` as the Google OAuth redirect URI. Add Plaid credentials there too if bank linking is needed.

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: finpilot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r backend/requirements.txt && npm ci --prefix FinPilot/frontend && npm run build --prefix FinPilot/frontend
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: finpilot-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/finpilot.db

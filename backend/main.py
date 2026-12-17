@@ -16,15 +16,17 @@ import pandas as pd
 from dotenv import load_dotenv
 from fastapi import Cookie, Depends, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, RedirectResponse, HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 BASE_DIR = Path(__file__).resolve().parent
+FRONTEND_DIST = BASE_DIR.parent / "FinPilot" / "frontend" / "dist"
 load_dotenv(BASE_DIR / ".env")
-DATABASE_PATH = BASE_DIR / "finpilot.db"
+DATABASE_PATH = Path(os.getenv("DATABASE_PATH", str(BASE_DIR / "finpilot.db")))
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 OAUTH_REDIRECT_BASE = os.getenv("OAUTH_REDIRECT_BASE", "http://localhost:8000")
 PLAID_ENV = os.getenv("PLAID_ENV", "sandbox")
@@ -51,6 +53,7 @@ def connection() -> sqlite3.Connection:
 
 
 def init_db() -> None:
+    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     with connection() as db:
         db.execute(
             """CREATE TABLE IF NOT EXISTS users (
@@ -325,7 +328,10 @@ def startup() -> None:
 
 
 @app.get("/")
-def home() -> dict[str, str]:
+def home() -> dict[str, str] | FileResponse:
+    index = FRONTEND_DIST / "index.html"
+    if index.is_file():
+        return FileResponse(index)
     return {"message": "Welcome to FinPilot API", "status": "running"}
 
 
@@ -533,6 +539,10 @@ def map_plaid_category(transaction: dict) -> str:
         "INCOME": "Salary",
     }
     return mapping.get(primary, "Other")
+
+
+if FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")
 
 
 DEMO_TRANSACTIONS = [

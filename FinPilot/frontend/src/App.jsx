@@ -17,7 +17,7 @@ import {
 } from "recharts";
 import "./App.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:8000" : "");
 const money = (value) => `₹${Math.round(value || 0).toLocaleString("en-IN")}`;
 const categories = ["Food", "Shopping", "Transport", "Education", "Healthcare", "Entertainment", "Bills", "Salary", "Investments", "Other"];
 const categoryColors = ["#55d6a5", "#82aaff", "#f7b267", "#b695ff", "#ff8e9e", "#6dd3e1", "#94a3b8", "#55d6a5", "#82aaff", "#64748b"];

@@ -327,7 +327,7 @@ def startup() -> None:
     init_db()
 
 
-@app.get("/")
+@app.get("/", response_model=None)
 def home() -> dict[str, str] | FileResponse:
     index = FRONTEND_DIST / "index.html"
     if index.is_file():
